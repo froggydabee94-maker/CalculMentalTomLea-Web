@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Tom &amp; Léa : Calcul Mental Chrono</title>
+<meta name="theme-color" content="#FFF7E6">
+<meta name="description" content="Calcul mental chronométré pour enfants, avec clavier intégré.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Calcul Chrono">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- ACCUEIL -->
+  <section class="view active" id="view-home">
+    <img class="hero" src="assets/cabin.jpg" alt="La cabane magique de Tom et Léa">
+    <h1>Calcul Mental Chrono</h1>
+    <p class="subtitle">avec Tom &amp; Léa</p>
+    <div class="card">
+      <h2>Qui joue ?</h2>
+      <div id="home-profiles" class="profile-row"></div>
+    </div>
+    <div class="card gold hidden" id="home-suggestion">
+      <h3>Bravo, tu progresses vite !</h3>
+      <p id="home-suggestion-text"></p>
+      <button class="btn-outline" id="btn-suggestion">Essayer le niveau supérieur</button>
+    </div>
+    <button class="btn-big green" id="btn-play">▶ Jouer</button>
+    <button class="btn-big blue" id="btn-records">Mes records</button>
+    <div class="row2">
+      <button class="btn-outline" id="btn-parent-stats">Statistiques parents</button>
+      <button class="btn-outline" id="btn-parents">Réglages parents</button>
+    </div>
+    <p class="note">Le clavier de calcul est intégré : aucun clavier ne viendra recouvrir l'écran.</p>
+  </section>
+
+  <!-- REGLAGES DE SERIE -->
+  <section class="view" id="view-setup">
+    <div class="header-row">
+      <button class="btn-back" data-goto="home" aria-label="Retour">←</button>
+      <h1 class="header-title">Réglages de la série</h1>
+    </div>
+
+    <h2 class="step">1. Choisis l'opération</h2>
+    <div class="grid2" id="group-operation">
+      <button class="seg-btn" data-group="operation" data-value="ADD"><span class="seg-main">+</span><span>Addition</span></button>
+      <button class="seg-btn" data-group="operation" data-value="SUB"><span class="seg-main">−</span><span>Soustraction</span></button>
+      <button class="seg-btn" data-group="operation" data-value="MUL"><span class="seg-main">×</span><span>Multiplication</span></button>
+      <button class="seg-btn" data-group="operation" data-value="MIXED"><span class="seg-main">+ − ×</span><span>Mélange</span></button>
+    </div>
+
+    <h2 class="step">2. Choisis la difficulté</h2>
+    <div class="grid3" id="group-level">
+      <button class="seg-btn" data-group="level" data-value="EASY"><span class="seg-main small">Facile</span><span class="seg-sub" data-example="EASY"></span></button>
+      <button class="seg-btn" data-group="level" data-value="MEDIUM"><span class="seg-main small">Moyen</span><span class="seg-sub" data-example="MEDIUM"></span></button>
+      <button class="seg-btn" data-group="level" data-value="EXPERT"><span class="seg-main small">Expert</span><span class="seg-sub" data-example="EXPERT"></span></button>
+    </div>
+
+    <div id="tables-section" class="hidden">
+      <h2 class="step">3. Choisis tes tables</h2>
+      <p id="tables-summary" class="summary"></p>
+      <div id="tables-grid" class="tables-grid"></div>
+      <div class="row2">
+        <button class="btn-outline" id="btn-tables-easy">Tables faciles</button>
+        <button class="btn-outline" id="btn-tables-all">Toutes les tables</button>
+      </div>
+    </div>
+
+    <h2 class="step" id="count-step-title">3. Nombre de questions</h2>
+    <div class="grid3" id="group-count">
+      <button class="seg-btn" data-group="count" data-value="5"><span class="seg-main">5</span><span>Rapide</span></button>
+      <button class="seg-btn" data-group="count" data-value="10"><span class="seg-main">10</span><span>Classique</span></button>
+      <button class="seg-btn" data-group="count" data-value="20"><span class="seg-main">20</span><span>Longue</span></button>
+    </div>
+
+    <h2 class="step" id="mode-step-title">4. Type de questions</h2>
+    <div class="grid3" id="group-mode">
+      <button class="seg-btn" data-group="mode" data-value="CLASSIC"><span class="seg-main small">Classiques</span><span class="seg-sub">7 + 5 = ?</span></button>
+      <button class="seg-btn" data-group="mode" data-value="HOLE"><span class="seg-main small">À trou</span><span class="seg-sub">7 + ? = 12</span></button>
+      <button class="seg-btn" data-group="mode" data-value="MIXED_MODE"><span class="seg-main small">Mélangées</span><span class="seg-sub">Les deux !</span></button>
+    </div>
+
+    <button class="btn-big green" id="btn-start">C'est parti ! ▶</button>
+    <p class="note" id="setup-note"></p>
+  </section>
+
+  <!-- JEU -->
+  <section class="view" id="view-game">
+    <div class="game-top">
+      <div class="header-row">
+        <button class="btn-back" id="game-back" aria-label="Quitter la série">←</button>
+        <span id="game-progress" class="game-progress">Question 1 / 10</span>
+        <span id="game-timer" class="timer-pill">0.0 s</span>
+      </div>
+      <div class="progress-bar"><div id="game-bar-fill"></div></div>
+    </div>
+    <div class="game-center">
+      <div id="game-avatar" class="avatar-wrap"></div>
+      <div id="question-wrap"><p id="game-question">?</p></div>
+      <div id="game-answer" class="answer-row"></div>
+      <p id="game-feedback">À toi de jouer !</p>
+      <div id="game-hint" class="hint-box hidden"></div>
+    </div>
+    <div class="keypad" id="keypad">
+      <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+      <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
+      <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
+      <button data-key="back" class="key-back" aria-label="Effacer">⌫</button>
+      <button data-key="0">0</button>
+      <button data-key="validate" class="key-ok" id="key-validate" aria-label="Valider">✓</button>
+    </div>
+  </section>
+
+  <!-- RESULTAT -->
+  <section class="view" id="view-result">
+    <canvas id="confetti"></canvas>
+    <div class="result-inner">
+      <div id="result-avatar" class="avatar-wrap big"></div>
+      <h1 id="result-title">Bravo !</h1>
+      <div id="result-stars" class="stars"></div>
+      <div class="card result-card">
+        <p id="result-time" class="result-time">0 s</p>
+        <p id="result-errors"></p>
+        <p id="result-config" class="muted"></p>
+      </div>
+      <div id="result-record" class="record-pill hidden">Nouveau record !</div>
+      <div id="result-badges"></div>
+      <div class="card hidden" id="result-retravailler">
+        <h3>Questions à retravailler</h3>
+        <div id="result-retravailler-list"></div>
+      </div>
+      <div class="card gold hidden" id="result-next">
+        <h3>Prêt pour le niveau supérieur ?</h3>
+        <p id="result-next-text"></p>
+        <button class="btn-outline" id="btn-next-level">Essayer le niveau supérieur</button>
+      </div>
+      <button class="btn-big green" id="btn-replay">Rejouer</button>
+      <button class="btn-big blue" id="btn-result-setup">Changer de réglages</button>
+      <button class="btn-big goldbtn" id="btn-result-home">Accueil</button>
+    </div>
+  </section>
+
+  <!-- RECORDS -->
+  <section class="view" id="view-records">
+    <div class="header-row">
+      <button class="btn-back" data-goto="home" aria-label="Retour">←</button>
+      <h1 class="header-title">Mes records</h1>
+    </div>
+    <p id="records-profile" class="profile-label"></p>
+    <h2 class="step">Meilleurs temps</h2>
+    <div id="records-list"></div>
+    <h2 class="step">Dernières parties</h2>
+    <div id="history-list"></div>
+    <h2 class="step">Mes badges</h2>
+    <div id="badges-grid" class="badges-grid"></div>
+  </section>
+
+  <!-- STATISTIQUES PARENTS -->
+  <section class="view" id="view-parent-stats">
+    <div class="header-row">
+      <button class="btn-back" data-goto="home" aria-label="Retour">←</button>
+      <h1 class="header-title">Statistiques parents</h1>
+    </div>
+    <p id="stats-profile" class="profile-label"></p>
+    <div class="card gold hidden" id="weak-card">
+      <h3 id="weak-title"></h3>
+      <p id="weak-text"></p>
+      <button class="btn-big blue small-btn" id="btn-weak">Lancer une série ciblée</button>
+    </div>
+    <p id="weak-empty" class="note">Pas encore assez de données par table (au moins 5 présentations par table) pour désigner une table à retravailler.</p>
+    <h2 class="step">Détail par table</h2>
+    <div id="parent-stats-list"></div>
+  </section>
+
+  <!-- REGLAGES PARENTS -->
+  <section class="view" id="view-parents">
+    <div class="header-row">
+      <button class="btn-back" data-goto="home" aria-label="Retour">←</button>
+      <h1 class="header-title">Réglages parents</h1>
+    </div>
+
+    <div class="card">
+      <h3>Profil courant</h3>
+      <div id="avatar-options" class="profile-row"></div>
+      <label class="field-label" for="profile-name">Nom du profil</label>
+      <input id="profile-name" type="text" maxlength="24" autocomplete="off">
+      <button class="btn-big blue small-btn" id="btn-save-name">Enregistrer le nom</button>
+    </div>
+
+    <div class="card">
+      <h3>Sons et vibrations</h3>
+      <label class="switch-row"><span>Sons activés</span><input type="checkbox" id="set-sound"></label>
+      <label class="switch-row"><span>Vibrations activées</span><input type="checkbox" id="set-vibration"></label>
+      <p class="note">Sur iPhone, la vibration n’est pas disponible dans Safari : ce réglage y est simplement sans effet.</p>
+    </div>
+
+    <div class="card">
+      <h3>Profils</h3>
+      <div id="parents-profiles"></div>
+      <button class="btn-outline" id="btn-add-profile">Ajouter un profil</button>
+      <p id="profiles-max" class="note hidden">Maximum de 4 profils atteint.</p>
+    </div>
+
+    <div class="card">
+      <h3 class="danger">Danger</h3>
+      <button class="btn-outline danger-btn" id="btn-reset-profile">Réinitialiser records, badges et historique de ce profil</button>
+      <button class="btn-outline danger-btn hidden" id="btn-delete-profile">Supprimer ce profil</button>
+    </div>
+  </section>
+
+</main>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

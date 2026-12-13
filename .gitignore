@@ -1,0 +1,7 @@
+# Artefacts de test navigateur
+tests/screenshots/
+
+# Divers
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,10 @@
+{
+  "name": "calcul-mental-tomlea-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PWA autonome du Calcul Mental Chrono Tom & Léa (version web séparée, sur demande uniquement).",
+  "scripts": {
+    "test": "node tests/logic.test.js",
+    "start": "python -m http.server 8000"
+  }
+}
